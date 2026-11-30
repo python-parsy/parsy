@@ -237,6 +237,16 @@ class TestParser(unittest.TestCase):
         self.assertEqual(ex.stream, "x")
         self.assertEqual(ex.index, 0)
 
+    def test_desc_preserves_inner_failure_location(self):
+        parser = seq(string("foo"), string("bar")).desc("foobar")
+
+        with self.assertRaises(ParseError) as err:
+            parser.parse("foobaz")
+
+        ex = err.exception
+        self.assertEqual(ex.index, 3)
+        self.assertEqual(ex.expected, frozenset(["bar"]))
+
     def test_generate_default_desc(self):
         # We shouldn't give a default desc, the messages from the internal
         # parsers should bubble up.

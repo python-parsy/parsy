@@ -343,8 +343,9 @@ class Parser:
             result = self(stream, index)
             if result.status:
                 return result
-            else:
-                return Result.failure(index, description)
+            if result.furthest > index:
+                return result
+            return Result.failure(index, description)
 
         return desc_parser
 
