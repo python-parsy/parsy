@@ -344,7 +344,7 @@ class Parser:
             if result.status:
                 return result
             else:
-                return Result.failure(index, description)
+                return Result.failure(result.furthest, description)
 
         return desc_parser
 

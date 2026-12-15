@@ -223,6 +223,27 @@ class TestParser(unittest.TestCase):
         parser = seq(letter.tag("first_letter"), letter.many().concat().tag("remainder")).map(dict)
         self.assertEqual(parser.parse("Hello"), {"first_letter": "H", "remainder": "ello"})
 
+    def test_desc_preserves_furthest_failure(self):
+        assignment = (string("x=") >> digit).desc("assignment")
+        parser = string("let ") >> assignment
+
+        self.assertEqual(parser.parse("let x=7"), "7")
+
+        with self.assertRaises(ParseError) as err:
+            parser.parse("let x=?")
+
+        self.assertEqual(err.exception.index, 6)
+        self.assertEqual(err.exception.expected, {"assignment"})
+
+    def test_desc_replaces_a_leaf_expectation(self):
+        parser = regex(r"[0-9]{4}").desc("4 digit year")
+
+        with self.assertRaises(ParseError) as err:
+            parser.parse("123")
+
+        self.assertEqual(err.exception.index, 0)
+        self.assertEqual(err.exception.expected, {"4 digit year"})
+
     def test_generate_desc(self):
         @generate("a thing")
         def thing():
