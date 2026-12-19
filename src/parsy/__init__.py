@@ -334,17 +334,16 @@ class Parser:
 
     def desc(self, description: str) -> Parser:
         """
-        Returns a new parser with a description added, which is used in the error message
-        if parsing fails.
+        Returns a new parser that uses the description when it fails at its starting index.
+        A failure at a later index keeps the original expectation.
         """
 
         @Parser
         def desc_parser(stream: str | bytes | list, index: int) -> Result:
             result = self(stream, index)
-            if result.status:
+            if result.status or result.furthest > index:
                 return result
-            else:
-                return Result.failure(index, description)
+            return Result.failure(index, description)
 
         return desc_parser
 

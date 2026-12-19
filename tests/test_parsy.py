@@ -256,6 +256,31 @@ class TestParser(unittest.TestCase):
 
         self.assertIn("expected 'b' at 0:1", str(ex))
 
+    def test_desc_preserves_nested_failure_after_prefix(self):
+        letter_b = string("b").desc("the letter b")
+        parser = string("prefix:") >> (string("a") + letter_b).desc("a and b")
+
+        for source, expected, expected_index in (
+            ("prefix:z", "a and b", 7),
+            ("prefix:az", "the letter b", 8),
+        ):
+            with self.subTest(source=source):
+                with self.assertRaises(ParseError) as err:
+                    parser.parse(source)
+                self.assertEqual(err.exception.index, expected_index)
+                self.assertEqual(err.exception.expected, frozenset([expected]))
+
+        self.assertEqual(parser.parse("prefix:ab"), "ab")
+
+    def test_desc_keeps_failure_expectations_from_alternatives(self):
+        parser = (string("a") >> (string("b") | string("c"))).desc("a and b or c")
+
+        with self.assertRaises(ParseError) as err:
+            parser.parse("ad")
+
+        self.assertEqual(err.exception.index, 1)
+        self.assertEqual(err.exception.expected, frozenset(["b", "c"]))
+
     def test_multiple_failures(self):
         abc = string("a") | string("b") | string("c")
 

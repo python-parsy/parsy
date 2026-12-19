@@ -49,8 +49,8 @@ can be used and manipulated as below.
 
    .. method:: desc(string)
 
-      Adds a description to the parser, which is used in the error message
-      if parsing fails.
+      Adds a description to use in the error message if the parser fails at
+      its starting index. A failure at a later index keeps the original expectation.
 
       >>> year = regex(r'[0-9]{4}').desc('4 digit year')
       >>> year.parse('123')
