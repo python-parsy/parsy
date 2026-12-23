@@ -443,6 +443,12 @@ class TestParser(unittest.TestCase):
         self.assertRaises(ParseError, digit_list.parse, "82")
         self.assertRaises(ParseError, digit_list.parse, "7.6")
 
+    def test_sep_by_empty_results_are_independent(self):
+        for parser in (digit.sep_by(string(",")), digit.sep_by(string(","), max=0)):
+            first = parser.parse("")
+            first.append("changed")
+            self.assertEqual(parser.parse(""), [])
+
     def test_sep_by_with_min_and_max(self):
         digit_list = digit.map(int).sep_by(string(","), min=2, max=4)
 

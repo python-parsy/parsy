@@ -402,6 +402,8 @@ can be used and manipulated as below.
       by the parser ``sep`` (whose return value is discarded). By default it
       repeats with no limit, but minimum and maximum values can be supplied.
 
+      Each parse returns a fresh list, including when no items match.
+
       .. code:: python
 
          >>> csv = letter.at_least(1).concat().sep_by(string(","))
