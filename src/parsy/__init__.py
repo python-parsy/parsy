@@ -324,7 +324,7 @@ class Parser:
         is run (and its return value is discarded). By default it
         repeats with no limit, but minimum and maximum values can be supplied.
         """
-        zero_times = success([])
+        zero_times = self.times(0)
         if max == 0:
             return zero_times
         res = self.times(1) + (sep >> self).times(min - 1, max - 1)
