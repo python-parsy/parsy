@@ -580,6 +580,8 @@ Parser combinators
    Creates a parser that runs a sequence of parsers in order and combines
    their results in a list.
 
+   Each parse returns a fresh list, including when no arguments are passed.
+
 
    .. code-block:: python
 

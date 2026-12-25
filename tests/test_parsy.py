@@ -487,6 +487,14 @@ class TestParser(unittest.TestCase):
         self.assertEqual(seq(letter, digit).parse("a1"), ["a", "1"])
         self.assertRaises(ParseError, seq(letter, digit).parse, "1a")
 
+    def test_seq_empty_results_are_independent(self):
+        parser = seq()
+        first = parser.parse("")
+        first.append("changed")
+        second = parser.parse("")
+        self.assertEqual(second, [])
+        self.assertIsNot(first, second)
+
     def test_seq_kwargs(self):
         self.assertEqual(
             seq(first_name=regex(r"\S+") << whitespace, last_name=regex(r"\S+")).parse("Jane Smith"),
