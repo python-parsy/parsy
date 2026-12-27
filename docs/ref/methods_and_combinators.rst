@@ -49,12 +49,17 @@ can be used and manipulated as below.
 
    .. method:: desc(string)
 
-      Adds a description to the parser, which is used in the error message
-      if parsing fails.
+      Adds a description to the parser, which replaces the expected text in the
+      error message if parsing fails. The furthest failure position is preserved,
+      including when a combined parser has already consumed some input.
 
       >>> year = regex(r'[0-9]{4}').desc('4 digit year')
       >>> year.parse('123')
-      ParseError: expected 4 digit year at 0:0
+      ParseError: expected '4 digit year' at 0:0
+
+      >>> pair = seq(string('a'), string('b')).desc('a pair')
+      >>> pair.parse('ax')
+      ParseError: expected 'a pair' at 0:1
 
    .. method:: then(other_parser)
 

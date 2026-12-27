@@ -6,6 +6,7 @@ History and release notes
 
 Unreleased
 ----------
+* Preserve the furthest failure position when using :meth:`Parser.desc`.
 * Fixed various type hints
 * Dropped support for Python 3.9 and 3.10 which are past EOL
 * Run tests on Python 3.14

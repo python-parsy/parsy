@@ -223,6 +223,43 @@ class TestParser(unittest.TestCase):
         parser = seq(letter.tag("first_letter"), letter.many().concat().tag("remainder")).map(dict)
         self.assertEqual(parser.parse("Hello"), {"first_letter": "H", "remainder": "ello"})
 
+    def test_desc_leaf(self):
+        parser = regex(r"[0-9]+").desc("number")
+        self.assertEqual(parser.parse("123"), "123")
+        with self.assertRaises(ParseError) as err:
+            parser.parse("x")
+        self.assertEqual(err.exception.expected, {"number"})
+        self.assertEqual(err.exception.index, 0)
+
+    def test_desc_composite(self):
+        pair = seq(string("a"), string("b")).desc("a pair")
+        parser = string("prefix:") >> pair
+        self.assertEqual(parser.parse("prefix:ab"), ["a", "b"])
+        with self.assertRaises(ParseError) as err:
+            parser.parse("prefix:ax")
+        self.assertEqual(err.exception.expected, {"a pair"})
+        self.assertEqual(err.exception.index, 8)
+
+    def test_desc_alternative(self):
+        pair = seq(string("a"), string("b")).desc("a pair")
+        parser = pair | string("z")
+        self.assertEqual(parser.parse("z"), "z")
+        with self.assertRaises(ParseError) as err:
+            parser.parse("ax")
+        self.assertEqual(err.exception.expected, {"a pair"})
+        self.assertEqual(err.exception.index, 1)
+
+    def test_generate_desc_composite(self):
+        @generate("a pair")
+        def pair():
+            yield string("a")
+            yield string("b")
+
+        with self.assertRaises(ParseError) as err:
+            pair.parse("ax")
+        self.assertEqual(err.exception.expected, {"a pair"})
+        self.assertEqual(err.exception.index, 1)
+
     def test_generate_desc(self):
         @generate("a thing")
         def thing():

@@ -334,8 +334,8 @@ class Parser:
 
     def desc(self, description: str) -> Parser:
         """
-        Returns a new parser with a description added, which is used in the error message
-        if parsing fails.
+        Returns a new parser with a description added, which replaces the expected
+        text at the furthest failure position if parsing fails.
         """
 
         @Parser
@@ -344,7 +344,7 @@ class Parser:
             if result.status:
                 return result
             else:
-                return Result.failure(index, description)
+                return Result.failure(result.furthest, description)
 
         return desc_parser
 
