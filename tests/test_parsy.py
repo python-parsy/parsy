@@ -482,7 +482,11 @@ class TestParser(unittest.TestCase):
         self.assertRaises(ParseError, alt(letter, digit).parse, ".")
 
     def test_seq(self):
-        self.assertEqual(seq().parse(""), [])
+        empty_seq = seq()
+        self.assertEqual(empty_seq.parse(""), [])
+        parsed1 = empty_seq.parse("")
+        parsed2 = empty_seq.parse("")
+        self.assertIsNot(parsed1, parsed2)
         self.assertEqual(seq(letter).parse("a"), ["a"])
         self.assertEqual(seq(letter, digit).parse("a1"), ["a", "1"])
         self.assertRaises(ParseError, seq(letter, digit).parse, "1a")

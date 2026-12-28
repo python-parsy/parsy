@@ -445,7 +445,7 @@ def seq(*parsers: Parser, **kw_parsers: Parser) -> Parser:
     or in a dictionary if you pass them as keyword arguments.
     """
     if not parsers and not kw_parsers:
-        return success([])
+        return Parser(lambda _, index: Result.success(index, []))
 
     if parsers and kw_parsers:
         raise ValueError("Use either positional arguments or keyword arguments with seq, not both")
