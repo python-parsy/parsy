@@ -166,6 +166,16 @@ These are the lowest level building blocks for creating parsers.
    Returns a parser that does not consume any of the stream, but
    produces ``val``.
 
+   It is recommended to ensure either:
+
+   - that ``val`` is an immutable object
+   - or that the return values of parses are not mutated
+
+   Otherwise, repeated use of a parser may return different results: a parser
+   created by ``success()`` returns a object that is subsequently modified by
+   your code (after parsing), and a later parse returns this same, modified
+   object.
+
 .. function:: fail(expected)
 
    Returns a parser that always fails with the provided error message.
