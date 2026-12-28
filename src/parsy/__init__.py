@@ -368,7 +368,7 @@ class Parser:
 
         return marked
 
-    def tag(self, name: str) -> Parser:
+    def tag(self, name: str | None) -> Parser:
         """
         Returns a parser that wraps the produced value of the initial parser in a
         2 tuple containing ``(name, value)``. This provides a very simple way to
