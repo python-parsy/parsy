@@ -86,3 +86,14 @@ We do not (yet) have documentation that fits into the "Discussions" category,
 but we do have the others, and when adding new features, documentation of the
 right sort(s) should be added. With parsy, where code is often very succinct,
 writing good docs often takes several times longer than writing the code.
+
+AI/LLM policy
+=============
+
+- Any use of LLMs or AI for creating code must be declared.
+- The maintainers have an extremely low tolerance for `slop
+  <https://lukeplant.me.uk/blog/posts/why-im-calling-your-contribution-slop/>`_.
+  You are almost certainly better off writing all parts of your contribution by
+  hand.
+- I will happily block contributors that I feel are wasting my time by ignoring
+  this policy and submitting low quality PRs.
