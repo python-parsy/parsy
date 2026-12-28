@@ -69,7 +69,7 @@ line-length = 119
 [tool.ruff.lint]
 extend-select = [
   "UP",  # pyupgrade
-  "FLY", # flunt
+  "FLY", # flynt
   "I", # isort
   "B",   # flake8-bugbear
   "SIM", # flake8-simplify
