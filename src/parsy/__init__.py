@@ -257,7 +257,7 @@ class Parser:
         Returns a parser that expects the initial parser at least ``n`` times, and
         produces a list of the results.
         """
-        return self.times(n) + self.many()
+        return self.times(n, float("inf"))
 
     def optional(self, default: Any = None) -> Parser:
         """

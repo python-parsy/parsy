@@ -422,6 +422,16 @@ def test_at_most():
         ab.at_most(2).parse("ababab")
 
 
+def test_at_least():
+    ab = string("ab")
+    assert ab.at_least(2).parse("abab") == ["ab", "ab"]
+    assert ab.at_least(2).parse("ababab") == ["ab", "ab", "ab"]
+    with pytest.raises(ParseError):
+        ab.at_least(2).parse("")
+    with pytest.raises(ParseError):
+        ab.at_least(2).parse("ab")
+
+
 def test_until():
 
     until = string("s").until(string("x"))
