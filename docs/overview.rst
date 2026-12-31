@@ -85,6 +85,8 @@ To learn how to use parsy, you should continue with:
 * the :doc:`builtin parser primitives </ref/primitives>`
 * the :doc:`method and combinator reference </ref/methods_and_combinators>`
 
+.. _other-python-parsing-libraries:
+
 Other Python projects
 =====================
 
@@ -103,6 +105,11 @@ other Python libraries you might consider:
   definition in a separate mini-language as a string, and have a parser
   generated for you, rather than writing the grammar in Python. It has the
   advantage of speed and being able to use different parsing algorithms.
+
+* `pegen <https://github.com/we-like-parsers/pegen>`_ – a parser-generator
+  approach in which you write `PEG
+  <https://en.wikipedia.org/wiki/Parsing_expression_grammar>`_ grammars in a
+  “gram” format and get Python parsing code generated for you.
 
 * `pyparsing <https://pypi.org/project/pyparsing/>`_. Also a combinator approach,
   but in general much less cleanly implemented, and rather scattered

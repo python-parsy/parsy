@@ -15,6 +15,7 @@ significant changes.
    howto/index
    history
    contributing
+   future
 
 Indices and tables
 ==================
