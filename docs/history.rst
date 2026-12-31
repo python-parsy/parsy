@@ -6,6 +6,8 @@ History and release notes
 
 Unreleased
 ----------
+* Fixes for re-used mutable values in ``seq()`` and ``sep_by()``, with updated
+  docs.
 * Fixed various type hints
 * Dropped support for Python 3.9 and 3.10 which are past EOL
 * Run tests on Python 3.14
